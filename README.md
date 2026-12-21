@@ -149,8 +149,8 @@ omni validate
 You should see **4 passed**.
 
 Everything passed… but take a closer look at `robots/shuttle.yaml`. Which zone is `inbound`? And when does the
-picker's `25:00` shift start? Omni said these files were fine because it hasn't been told what a *correct* robot
-file looks like. That's what part 2 is about.
+picker's night shift in packing start: at `25:00`? Omni said these files were fine because it hasn't been told what a
+*correct* robot file looks like. That's what part 2 is about.
 
 ## What you learned
 
