@@ -59,6 +59,9 @@ git commit -am "Start the picker's day speed at 05:30"
 
 > 🚧 TODO(web): edit and commit the change on the `part-8` branch.
 
+> If you use the web app, it saves this line as `05:30: 1`, without quotes and with `1.0` as `1`. It's the same time
+> and the same speed.
+
 ### 2. See the operations lead's change
 
 ```bash
