@@ -145,6 +145,8 @@ Or ask your assistant:
 > Fix the validation errors in the robot files: the picker's 25:00 should be 22:00, the shuttle's inbound
 > should be goods_in, and the pallet mover's 4 should be 1.0.
 
+> If you use the web app, it saves `1.0` as `1`. It's the same number.
+
 ## Checkpoint
 
 Validate the package again. You should see **5 passed**.
