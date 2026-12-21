@@ -1,4 +1,4 @@
-# Part 4 — A firmware update
+# Part 4 — A software update
 
 > New here? Start with the welcome page on the `main` branch to get set up.
 
@@ -72,7 +72,8 @@ Add this migration to the `migrations` list in `models/robot.model.json`, betwee
 > Add a migration to the robot model for version 1.0.1 that converts every top speed in `zones` from m/s to km/h.
 
 The `scale` migrator converts numbers: it multiplies by `gain`, then adds `offset`. Kilometres per hour is metres
-per second × 3.6, so 1.0 m/s becomes 3.6 km/h.
+per second × 3.6, so 1.0 m/s becomes 3.6 km/h. The offset is 0 because 0 m/s is also 0 km/h. Some conversions need
+one: Fahrenheit is Celsius × 1.8 + 32, so its offset would be 32.
 
 The **scope** says where the speeds are: three levels down, inside `zones`, then a zone, then a shift start time.
 Read it one part at a time:
