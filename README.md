@@ -90,7 +90,7 @@ from where the previous part finished. The instructions for a part are in the `R
 | 1 | `part-1` | **What have we got?** Packages and tracking your files |
 | 2 | `part-2` | **Catching mistakes** Rules (schemas) and validation |
 | 3 | `part-3` | **Describing a robot properly** Models and versions |
-| 4 | `part-4` | **A firmware update** Migrations: how a model changes over time |
+| 4 | `part-4` | **A software update** Migrations: how a model changes over time |
 | 5 | `part-5` | **Updating a device** Moving files between versions, forwards and back |
 | 6 | `part-6` | **One view of the whole section** References and composing |
 | 7 | `part-7` | **What changed?** Comparing files |
