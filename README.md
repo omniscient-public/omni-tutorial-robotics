@@ -4,8 +4,8 @@
 
 ## Scenario example
 
-Firmware updates are coming. All four robots now follow the rules, and Omni catches mistakes. But an email has
-arrived from the company that makes the fleet software all four robots run: **firmware updates are coming**. Each
+Software updates are coming. All four robots now follow the rules, and Omni catches mistakes. But an email has
+arrived from the company that makes the fleet software all four robots run: **software updates are coming**. Each
 update will change what a robot's settings file looks like.
 
 A schema can only describe one set of rules. Once updates start, some robots will be on the old rules and some
