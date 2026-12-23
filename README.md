@@ -33,46 +33,78 @@ do this tutorial.
 
 ## Three ways to use Omni
 
-Every step in the tutorial can be done in any of these three ways. Pick whichever suits you — or try more than one.
+Omni can be used in any of these three ways. Pick whichever suits you — or try more than one.
 
 | Way | Good for | What you need |
 |-----|----------|---------------|
-| **Web app** | Anyone; nothing to install | A GitHub account |
-| **AI assistant (MCP)** | Asking for things in plain English | An AI assistant that supports MCP, such as Claude |
+| **Web app** | Anyone; nothing to install | A GitHub account, and access to Omni |
+| **AI assistant (MCP)** | Asking for things in plain English | An AI assistant that supports MCP, such as Claude, and the `omni` command |
 | **Command line (CLI)** | Developers who like a terminal | The `omni` command installed |
+
+Access to all three is granted on request, so [request access](https://omniscient.co.uk/omni/#request-access) before
+you start.
+
+Parts 3, 4 and 6 to 9 have some steps the web app can't do yet. There you can look at the finished result, or switch
+to one of the other two ways.
 
 ## Getting set up
 
 ### 1. Fork this repository
 
 Click **Fork** at the top of this page on GitHub. This gives you your own copy to work in.
+Untick **Copy the `main` branch only** before you create the fork: the tutorial's parts each live on their own branch,
+so you need them all.
 
 ### 2. Connect your chosen way of working
 
 **Web app**
 
-> 🚧 TODO(web): how to sign in to the Omni web app and open your fork.
+Log in to the Omni web app at [staging.omni-clm.com](https://staging.omni-clm.com) with your GitHub account. Omni is
+in limited access, so if this is your first time, [request access](https://omniscient.co.uk/omni/#request-access)
+first.
+
+Then give the Omni GitHub App access to your fork: see [Connect a GitHub
+repository](https://omniscient.co.uk/omni/docs/how-to/connect-a-github-repository). Your fork appears in the
+repository list on the Omni homepage. Click it to open it.
 
 **AI assistant (MCP)** and **Command line (CLI)**
 
-1. Clone your fork and open the folder:
+1. Request access. The Omni command line tool is in limited access:
+   [request access](https://omniscient.co.uk/omni/#request-access) and we'll email you when it's ready.
+
+2. Install Omni. Once you have access, run the command for your computer. On macOS or Linux:
+
+   ```bash
+   curl -fsSL https://install.omni-clm.com | OMNI_STAGING=1 bash
+   ```
+
+   On Windows, in PowerShell:
+
+   ```powershell
+   $env:OMNI_STAGING = "1"; irm https://install.omni-clm.com/install.ps1 | iex
+   ```
+
+   The installer then waits for you to download Omni from Google Drive:
+
+   - **macOS or Linux:** your browser opens. Sign in with the Google account that was given access, and download the
+     file.
+   - **Windows:** open the Google Drive folder that was shared with you, and download the zip file the installer names.
+
+   Save the file to your Downloads folder and keep the terminal open: the installer finds the file and finishes by
+   itself. Then open a new terminal and check that it worked:
+
+   ```bash
+   omni --version
+   ```
+
+3. Clone your fork and open the folder:
 
    ```bash
    git clone https://github.com/<your-username>/omni-tutorial-robotics.git
    cd omni-tutorial-robotics
    ```
 
-2. Install the `omni` command.
-
-   > 🚧 TODO: installation instructions.
-
-   Check that it worked:
-
-   ```bash
-   omni --version
-   ```
-
-3. **AI assistant only:** connect Omni to your assistant. For Claude Code:
+4. **AI assistant only:** connect Omni to your assistant. For Claude Code:
 
    ```bash
    claude mcp add omni -- omni mcp
@@ -113,6 +145,9 @@ work with it:
 ```bash
 git diff part-1-solution
 ```
+
+In the web app, compare the two branches on GitHub instead: open
+`github.com/<your-username>/omni-tutorial-robotics/compare/part-1-solution..part-1`.
 
 Because each part starts fresh from the previous part's solution, you can always move on — even if your attempt
 didn't quite work out.
