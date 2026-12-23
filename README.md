@@ -61,11 +61,18 @@ Every speed has changed. Somewhere in there is the operations lead's change, but
 km/h changed every number, and that's all mixed in with whatever the operations lead did. You could convert each
 one by hand to find out... or ask Omni.
 
+In the web app, you can see this comparison on GitHub: open
+`github.com/<your-username>/omni-tutorial-robotics/compare/part-5...part-7` and scroll to `robots/pallet_mover.json`.
+The `part-5` branch still has the pallet mover as the backup holds it, on version 1.0.0 in m/s.
+
 ### 2. Compare with Omni
 
 **Web app**
 
-> 🚧 TODO(web): compare `backups/pallet_mover.json` with `robots/pallet_mover.json`.
+GitHub compares files line by line, as in step 1, so it can't separate schematic changes from semantic ones.
+
+> **Not in the web app yet:** Omni's semantic diff. To do this step yourself, use the AI assistant or command line
+> instructions. Both need the `omni` command: see the setup steps on the `main` branch.
 
 **AI assistant**
 
@@ -102,8 +109,8 @@ Usually you only care about what changed in meaning. Ask for just that.
 
 **Web app**
 
-> 🚧 TODO(web): compare `backups/pallet_mover.json` with `robots/pallet_mover.json`, showing only semantic
-> changes.
+> **Not in the web app yet:** Omni's semantic diff. To do this step yourself, use the AI assistant or command line
+> instructions. Both need the `omni` command: see the setup steps on the `main` branch.
 
 **AI assistant**
 
@@ -125,8 +132,12 @@ of date. Compose a fresh one alongside it, then compare the two.
 
 **Web app**
 
-> 🚧 TODO(web): compose `section.json` to `generated/section-latest.json`, then compare `generated/section.json`
-> with `generated/section-latest.json`.
+You can still see the up-to-date section: open `section.json` and choose the **Composed** tab. The pallet mover's
+aisles now read **1.5** from 06:00.
+
+> **Not in the web app yet:** saving the composed result to a file, and Omni's semantic diff. To do this step
+> yourself, use the AI assistant or command line instructions. Both need the `omni` command: see the setup steps on
+> the `main` branch.
 
 **AI assistant**
 
@@ -155,11 +166,30 @@ change, in m/s this time, because that's what the section view uses:
 Now you know what changed, bring the section view up to date. Compose `section.json` to `generated/section.json`
 again, as in part 6, then delete `generated/section-latest.json`.
 
+In the web app, there's nothing to tidy up. The Composed tab builds the section from the robots' current files, so it
+already includes the operations lead's change.
+
 ## Checkpoint
 
-Validate the package. You should still see **6 passed**.
+Validate the package.
 
-`generated/section.json` should now show the pallet mover at 1.5 m/s in the aisles from 06:00.
+**Web app**
+
+Click the validation badge under the file tree. You should still see **6 / 6 files validated**, and the badge should
+read **Valid**.
+
+**AI assistant**
+
+> Validate the whole Omni package.
+
+**Command line**
+
+```bash
+omni validate
+```
+
+The AI assistant and command line should still report **6 passed**, and `generated/section.json` should now show the
+pallet mover at 1.5 m/s in the aisles from 06:00.
 
 ## What you learned
 
@@ -171,7 +201,17 @@ Validate the package. You should still see **6 passed**.
 
 ## Next
 
-Save your work, then move on to part 8:
+Save your work, then move on to part 8.
+
+**Web app**
+
+You have nothing to commit in this part. Choose `part-8` from the branch selector at the top of the editor.
+
+**AI assistant**
+
+> Commit all my changes with the message "Finish part 7", then switch to the `part-8` branch.
+
+**Command line**
 
 ```bash
 git add -A
