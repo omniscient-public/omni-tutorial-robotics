@@ -17,6 +17,10 @@ a hint. Try it yourself first; if you get stuck, open **Show me how**.
 
 ## Tasks
 
+> **In the web app, explore the finished result.** This part starts with a merge the web app can't do yet. After task
+> 2, choose `part-9-solution` from the branch selector and carry on there: it has the merged pallet mover. Don't
+> commit anything on that branch.
+
 ### 1. Check that Omni is your merge driver
 
 You'll need Omni to merge the pallet mover. The `.gitattributes` line from part 8 is already in the repository, but
@@ -26,6 +30,20 @@ the `git config` settings belong to your copy only.
 
 <details>
 <summary>Show me how</summary>
+
+**Web app**
+
+The merge driver only applies to merges made with git, in your own copy of the repository.
+
+> **Not in the web app yet:** merging with Omni. To do this step yourself, use the AI assistant or command line
+> instructions. Both need the `omni` command: see the setup steps on the `main` branch.
+
+**AI assistant**
+
+> Check whether git has the `omni` merge driver set up. If it hasn't, configure it to run `omni merge --base %O
+> --local %A --remote %B --out %A`.
+
+**Command line**
 
 Check whether the merge driver is set up:
 
@@ -53,6 +71,23 @@ Merge the operations lead's `part-9-ops-lead` branch. Their pallet mover is on v
 
 <details>
 <summary>Show me how</summary>
+
+**Web app**
+
+You can see why this merge needs Omni on GitHub. Open a pull request from `part-9-ops-lead` into `part-9`: go to
+`github.com/<your-username>/omni-tutorial-robotics/compare/part-9...part-9-ops-lead` and click **Create pull
+request**, checking the base repository is your fork, not `omniscient-public/omni-tutorial-robotics`.
+
+GitHub finds no conflicts. But its **Files changed** tab shows `goods_in` and `packing` being added at 1.0 and 1.5,
+m/s values written for version 1.0.0, while your pallet mover on `part-9` is on 1.0.1, in km/h. Don't merge it: close
+the pull request without merging. This is the merge that goes quietly wrong without Omni, as explained below.
+
+To see the merge Omni makes, choose `part-9-solution` from the branch selector in the web app.
+
+> **Not in the web app yet:** merging with Omni. To do this step yourself, use the AI assistant or command line
+> instructions. Both need the `omni` command: see the setup steps on the `main` branch.
+
+**Command line**
 
 ```bash
 git merge part-9-ops-lead --no-edit
@@ -89,6 +124,13 @@ merged them without complaint, putting their m/s speeds into your km/h file: a p
 <details>
 <summary>Show me how</summary>
 
+**Web app**
+
+On `part-9-solution`, click the validation badge under the file tree. You should see **6 / 6 files validated**, and
+the badge should read **Valid**.
+
+**Command line**
+
 ```bash
 omni validate
 ```
@@ -97,7 +139,7 @@ omni validate
 
 > Validate the whole Omni package.
 
-You should see **6 passed**.
+The AI assistant and command line should report **6 passed**.
 
 </details>
 
@@ -110,6 +152,17 @@ section view to `generated/section-peak.json`, then compare the two, showing onl
 
 <details>
 <summary>Show me how</summary>
+
+**Web app**
+
+You can still see the peak-season section: on `part-9-solution`, open `section.json` and choose the **Composed** tab.
+Look for the two changes below.
+
+> **Not in the web app yet:** saving the composed result to a file, and Omni's semantic diff. To do this step
+> yourself, use the AI assistant or command line instructions. Both need the `omni` command: see the setup steps on
+> the `main` branch.
+
+**Command line**
 
 ```bash
 omni compose section.json --out generated/section-peak.json
@@ -144,6 +197,19 @@ done, make sure `section.json` still asks for every robot at version 1.0.0.
 <details>
 <summary>Show me how</summary>
 
+**Web app**
+
+You can still see the section in km/h. On `part-9-solution`, open `section.json` in the Raw view, change every
+`?at=1.0.0` to `?at=1.0.1` and save. Then open the **Composed** tab.
+
+When you're done, right-click `section.json` in the file tree and choose **Rollback**.
+
+> **Not in the web app yet:** saving the composed result to a file, or in another format. To do this step yourself,
+> use the AI assistant or command line instructions. Both need the `omni` command: see the setup steps on the `main`
+> branch.
+
+**Command line**
+
 Change every `?at=1.0.0` in `section.json` to `?at=1.0.1`, then:
 
 ```bash
@@ -163,7 +229,24 @@ The picker's aisles should read `05:30: 3.6`.
 
 ## Checkpoint
 
-Validate the package one last time: **6 passed**. Then save your work:
+Validate the package one last time.
+
+**Web app**
+
+On `part-9-solution`, click the validation badge under the file tree. You should see **6 / 6 files validated**, and
+the badge should read **Valid**. You worked on the solution branch, so there's nothing to commit.
+
+**AI assistant**
+
+> Validate the whole Omni package.
+
+**Command line**
+
+```bash
+omni validate
+```
+
+The AI assistant and command line should report **6 passed**. Then save your work:
 
 ```bash
 git add -A
