@@ -26,6 +26,8 @@ a hint. Try it yourself first; if you get stuck, open **Show me how**.
 You'll need Omni to merge the pallet mover. The `.gitattributes` line from part 8 is already in the repository, but
 the `git config` settings belong to your copy only.
 
+In the web app, there's nothing to set up here: it can't merge with Omni yet. Read on to see the finished merge.
+
 *Covered in: part 8, step 5.*
 
 <details>
@@ -65,9 +67,13 @@ git config merge.omni.driver "omni merge --base %O --local %A --remote %B --out 
 Merge the operations lead's `part-9-ops-lead` branch. Their pallet mover is on version 1.0.0, in m/s; yours is on
 1.0.1, in km/h.
 
+In the web app, see what happens when that branch is merged into yours: look at the merge on GitHub first, then at the
+finished pallet mover on `part-9-solution`.
+
 *Covered in: part 8.*
 
-> **Hint:** it's one `git merge` command. If Omni is your merge driver, there's nothing else to do.
+> **Hint:** with the AI assistant or command line, it's one `git merge` command. If Omni is your merge driver, there's
+> nothing else to do.
 
 <details>
 <summary>Show me how</summary>
@@ -87,15 +93,17 @@ To see the merge Omni makes, choose `part-9-solution` from the branch selector i
 > **Not in the web app yet:** merging with Omni. To do this step yourself, use the AI assistant or command line
 > instructions. Both need the `omni` command: see the setup steps on the `main` branch.
 
+**AI assistant**
+
+> Merge the `part-9-ops-lead` branch into this one with git.
+
+Your assistant should tell you the branch merged with no conflicts.
+
 **Command line**
 
 ```bash
 git merge part-9-ops-lead --no-edit
 ```
-
-**AI assistant:**
-
-> Merge the `part-9-ops-lead` branch into this one with git.
 
 You should see:
 
@@ -106,9 +114,10 @@ Merge made by the 'ort' strategy.
 
 </details>
 
-Open `robots/pallet_mover.json`. It's still on version 1.0.1, in km/h, and it now has `goods_in` and `packing` as
-well, at 3.6 and 5.4 km/h. The operations lead wrote them as 1.0 and 1.5 m/s, for version 1.0.0, and Omni converted
-them on the way in. The operations lead's change from part 7 (5.4 km/h in the aisles) is still there too.
+Open `robots/pallet_mover.json` (in the web app, on `part-9-solution`). It's still on version 1.0.1, in km/h, and it
+now has `goods_in` and `packing` as well, at 3.6 and 5.4 km/h. The operations lead wrote them as 1.0 and 1.5 m/s, for
+version 1.0.0, and Omni converted them on the way in. The operations lead's change from part 7 (5.4 km/h in the
+aisles) is still there too.
 
 > Omni lists the zones in alphabetical order (aisles, dispatch, goods_in, packing). The order doesn't change what
 > the settings mean.
@@ -148,6 +157,8 @@ The AI assistant and command line should report **6 passed**.
 Your section view from part 7, `generated/section.json`, shows the section before peak season. Compose a new
 section view to `generated/section-peak.json`, then compare the two, showing only changes in meaning.
 
+In the web app, there are no files to save or compare: look at the section view again, and find what's different now.
+
 *Covered in: parts 6 and 7.*
 
 <details>
@@ -178,8 +189,8 @@ omni diff --no-schematic generated/section.json generated/section-peak.json
 
 You should find two changes in meaning:
 
-- **Pallet Mover:** `goods_in` and `packing` have been added (Omni marks whole new sections with `^`). That's the
-  operations lead's peak-season plan.
+- **Pallet Mover:** `goods_in` and `packing` have been added (on the command line, Omni marks whole new sections with
+  `^`). That's the operations lead's peak-season plan.
 - **Picker:** the aisles' day speed starts at 05:30 instead of 06:00. That's your change from part 8.
 
 Look at the speeds: the section view shows them in m/s, even though the picker and the pallet mover files are both
@@ -189,6 +200,8 @@ in km/h. The section view asks for every robot at version 1.0.0, so Omni convert
 
 Make a copy of the peak-season section view in km/h, as YAML, at `generated/section-peak-kmh.yaml`. When you're
 done, make sure `section.json` still asks for every robot at version 1.0.0.
+
+In the web app, there's no file to save: look at the section view in km/h instead.
 
 *Covered in: part 6, steps 4 and 5.*
 
@@ -225,7 +238,7 @@ Then change `section.json` back to `?at=1.0.0`.
 
 </details>
 
-The picker's aisles should read `05:30: 3.6`.
+The picker's aisles should read `05:30: 3.6`. In the web app, they should show `3.6` from `05:30`.
 
 ## Checkpoint
 
@@ -234,7 +247,7 @@ Validate the package one last time.
 **Web app**
 
 On `part-9-solution`, click the validation badge under the file tree. You should see **6 / 6 files validated**, and
-the badge should read **Valid**. You worked on the solution branch, so there's nothing to commit.
+the badge should read **Valid**. You looked at the solution branch, so there's nothing to commit.
 
 **AI assistant**
 
@@ -277,6 +290,36 @@ break anything, and files on different versions can still be compared, combined 
 
 ## Where next?
 
-- Run `omni example` in an empty folder to get Omni's own example package to explore.
-- Try Omni on your own settings files: `omni init`, then `omni track` them.
-- Find out more at [omni-clm.com](https://omni-clm.com/).
+**Web app**
+
+Try Omni on your own settings files:
+[connect a GitHub repository](https://omniscient.co.uk/omni/docs/how-to/connect-a-github-repository) that has some,
+open it in the web app and click **Initialize Repository**. Then click the gear icon, choose **Manage Tracked Files**
+and tick the files you want Omni to look after.
+
+**AI assistant**
+
+In an empty folder, get Omni's own example package to explore:
+
+> Generate Omni's example package in this folder.
+
+Or try Omni on your own settings files, from the folder they're in:
+
+> Make this folder an Omni package, and track the settings files in it.
+
+**Command line**
+
+In an empty folder, get Omni's own example package to explore:
+
+```bash
+omni example
+```
+
+Or try Omni on your own settings files, from the folder they're in. Track each file by its path:
+
+```bash
+omni init
+omni track <file>
+```
+
+Find out more [about Omni](https://omniscient.co.uk/omni/).
