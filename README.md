@@ -57,12 +57,24 @@ git commit -am "Start the picker's day speed at 05:30"
 
 **Web app**
 
-> 🚧 TODO(web): edit and commit the change on the `part-8` branch.
+On the `part-8` branch, open `robots/picker.yaml` in the Raw view, make the change and save. Then commit it from the
+commit panel with the message "Start the picker's day speed at 05:30".
 
-> If you use the web app, it saves this line as `05:30: 1`, without quotes and with `1.0` as `1`. It's the same time
-> and the same speed.
+> The web app saves this line as `05:30: 1`, without quotes and with `1.0` as `1`. It's the same time and the same
+> speed.
 
 ### 2. See the operations lead's change
+
+**Web app**
+
+On GitHub, open `github.com/<your-username>/omni-tutorial-robotics/compare/part-8...part-8-ops-lead` to see what the
+operations lead changed in `robots/picker.yaml`.
+
+**AI assistant**
+
+> Show me the latest commit on the `part-8-ops-lead` branch with git.
+
+**Command line**
 
 ```bash
 git show part-8-ops-lead
@@ -84,6 +96,15 @@ git merge part-8-ops-lead
 **AI assistant** — or ask:
 
 > Merge the `part-8-ops-lead` branch into this one with git.
+
+**Web app**
+
+On GitHub, open a pull request from `part-8-ops-lead` into `part-8`: go to
+`github.com/<your-username>/omni-tutorial-robotics/compare/part-8...part-8-ops-lead` and click **Create pull
+request**. Check the base repository is your fork, not `omniscient-public/omni-tutorial-robotics`.
+
+GitHub reports that the branch has conflicts that must be resolved. Click **Resolve conflicts** to see both versions
+of the aisles between conflict markers, as git shows them below.
 
 Git stops with a conflict:
 
@@ -115,6 +136,9 @@ Git merges line by line. Where only the operations lead changed a line, it took 
 and packing. Where you both changed the aisles, it has put both versions between markers, `<<<<<<<` to `>>>>>>>`,
 and wants you to choose.
 
+> If you used the web app, your conflict on GitHub also covers `packing`. You didn't change its speeds, but the web
+> app rewrote those lines when it saved the file, and a line-by-line merge can't tell the difference.
+
 ### 4. Resolve it by hand, and see what goes wrong
 
 The obvious way to resolve it is to keep your aisles, since the operations lead didn't mean to change the times.
@@ -127,6 +151,13 @@ Edit the aisles to keep just your two lines, deleting the markers and the operat
 ```
 
 Now validate the picker.
+
+**Web app**
+
+Don't commit this resolution on GitHub. Read on to see why: keeping your lines would put m/s speeds into a km/h file.
+
+> **Not in the web app yet:** validating a merge result with Omni. To do this step yourself, use the AI assistant or
+> command line instructions. Both need the `omni` command: see the setup steps on the `main` branch.
 
 **AI assistant**
 
@@ -159,9 +190,21 @@ Abandon this merge, putting everything back as it was before step 3:
 git merge --abort
 ```
 
+In the web app, leave GitHub's conflict editor without committing, and close the pull request without merging it.
+
 ### 5. Make Omni the merge driver
 
 Tell git to hand robot files to Omni when merging them. It takes two parts.
+
+**Web app**
+
+GitHub merges pull requests line by line and can't use Omni as its merge tool. Making Omni the merge driver is done
+with git, in your own copy of the repository.
+
+> **Not in the web app yet:** merging with Omni. To do this step yourself, use the AI assistant or command line
+> instructions. Both need the `omni` command: see the setup steps on the `main` branch.
+
+**Command line**
 
 First, tell git that robot files use a merge driver called `omni`, by adding this line to the end of the
 `.gitattributes` file at the top of the repository:
@@ -196,6 +239,21 @@ Git fills in `%O`, `%A` and `%B` with the base, your version and the other versi
 
 ### 6. Merge again
 
+**Web app**
+
+Merging the pull request on GitHub would give you the conflict from step 3 again, because GitHub doesn't use Omni as
+its merge tool. To see what Omni's merge produces, choose `part-8-solution` from the branch selector. Read on, but
+don't commit anything on that branch.
+
+> **Not in the web app yet:** merging with Omni. To do this step yourself, use the AI assistant or command line
+> instructions. Both need the `omni` command: see the setup steps on the `main` branch.
+
+**AI assistant**
+
+> Merge the `part-8-ops-lead` branch into this one with git.
+
+**Command line**
+
 ```bash
 git merge part-8-ops-lead --no-edit
 ```
@@ -229,7 +287,7 @@ That's what makes this a *semantic* merge. Git saw two sets of edited lines. Omn
 time and a change of units, and because the robot model records exactly how to translate a file between versions,
 it could apply your change in the operations lead's units.
 
-Validate the package: **6 passed**.
+Validate the package. You should see **6 passed** (in the web app, on `part-8-solution`, **6 / 6 files validated**).
 
 ### When Omni can't decide
 
@@ -246,7 +304,24 @@ changes can be combined without anyone losing what they asked for.
 
 ## Checkpoint
 
-Validate the package. You should see **6 passed**.
+Validate the package.
+
+**Web app**
+
+Do this on the `part-8-solution` branch, which has the merged picker. Click the validation badge under the file tree.
+You should see **6 / 6 files validated**, and the badge should read **Valid**.
+
+**AI assistant**
+
+> Validate the whole Omni package.
+
+**Command line**
+
+```bash
+omni validate
+```
+
+The AI assistant and command line should report **6 passed**.
 
 `robots/picker.yaml` should be on version 1.0.1, with the aisles at `05:30: 3.6` and `22:00: 1.8`.
 
@@ -263,7 +338,8 @@ Validate the package. You should see **6 passed**.
 
 ## Next
 
-Your work is already committed. Move on to part 9, the last part:
+Your work is already committed. Move on to part 9, the last part. In the web app, choose `part-9` from the
+branch selector. Otherwise:
 
 ```bash
 git switch part-9
