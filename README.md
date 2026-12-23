@@ -67,6 +67,13 @@ Add this migration to the `migrations` list in `models/robot.model.json`, betwee
     }
 ```
 
+**Web app**
+
+Open `models/robot.model.json` in the Raw view, add the migration above, and save.
+
+> Saving sorts the whole file A–Z, so your migration's lines may end up in a different order from the ones above. It
+> means the same.
+
 **AI assistant** — or ask:
 
 > Add a migration to the robot model for version 1.0.1 that converts every top speed in `zones` from m/s to km/h.
@@ -92,8 +99,9 @@ Generate the schema for version 1.0.1, and compare it with the schema for 1.0.0 
 
 **Web app**
 
-> 🚧 TODO(web): generate the schema for version 1.0.1 of the `robot_model` model to
-> `generated/robot-1.0.1.schema.json`, then compare it with `generated/robot-1.0.0.schema.json`.
+> **Not in the web app yet:** generating a schema from a model and Omni's semantic diff. To do this step yourself, use
+> the AI assistant or command line instructions. Both need the `omni` command: see the setup steps on the `main`
+> branch.
 
 **AI assistant**
 
@@ -138,7 +146,24 @@ settings mean is preserved** from one version to the next.
 
 ## Checkpoint
 
-Validate the whole package. You should still see **5 passed**.
+Validate the whole package.
+
+**Web app**
+
+Click the validation badge under the file tree. You should still see **5 / 5 files validated**, and the badge should
+read **Valid**.
+
+**AI assistant**
+
+> Validate the whole Omni package.
+
+**Command line**
+
+```bash
+omni validate
+```
+
+The AI assistant and command line should still report **5 passed**.
 
 The model now has two versions, 1.0.0 and 1.0.1. Your robots all still say `?schema=1.0.0`, so they're still
 checked against the original rules, and they still pass. Adding a version to a model never breaks the files that
@@ -160,7 +185,17 @@ use an older one.
 
 Your robots are still on 1.0.0. In part 5 one of them gets the update.
 
-Save your work, then move on to part 5:
+Save your work, then move on to part 5.
+
+**Web app**
+
+Commit your changes from the commit panel, then choose `part-5` from the branch selector at the top of the editor.
+
+**AI assistant**
+
+> Commit all my changes with the message "Finish part 4", then switch to the `part-5` branch.
+
+**Command line**
 
 ```bash
 git add -A
@@ -169,3 +204,7 @@ git switch part-5
 ```
 
 Not sure you got it right? Compare with the solution: `git diff part-4-solution`.
+
+In the web app, compare on GitHub instead: open
+`github.com/<your-username>/omni-tutorial-robotics/compare/part-4-solution..part-4`. Differences in formatting don't
+matter.
