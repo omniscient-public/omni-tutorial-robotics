@@ -47,7 +47,9 @@ files can refer to it easily.
 
 **Web app**
 
-> 🚧 TODO(web): track `schemas/robot.schema.json` and give it the alias `robot_schema`.
+Click the gear icon, choose **Manage Tracked Files** and tick `schemas/robot.schema.json`. Then add the alias by
+editing `omni.yaml` in the Raw view, as you did in part 1. The lines to add are below. The schema then appears in the
+file tree, under `schemas`.
 
 **AI assistant**
 
@@ -94,6 +96,13 @@ name: Picker
 }
 ```
 
+**Web app**
+
+Open each robot file in the Raw view, add the line as shown above, and save.
+
+> When you save, the web app tidies how the file is written: `1.0` becomes `1`, times in YAML files lose their quotes,
+> and the settings in JSON files are sorted A–Z. The settings mean the same as before.
+
 **AI assistant** — you can ask instead:
 
 > Make every robot file in this Omni package follow the schema with the alias `robot_schema`.
@@ -102,7 +111,19 @@ name: Picker
 
 **Web app**
 
-> 🚧 TODO(web): validate the package.
+Look at the validation badge under the file tree. This time it reads **Invalid**, and three files have a red **!**
+icon: the pallet mover, the picker and the shuttle. The schema itself and the sorter are fine.
+
+Click the badge to see how many files are invalid, then click the underlined **Configs** to list them. To find out
+what's wrong, open each file and look for the marked setting:
+
+- **Pallet Mover:** hover over the marked `4`. The message says `MAXIMUM must be <= 2`.
+- **Picker:** `25:00` isn't a time on the 24-hour clock.
+- **Shuttle:** `inbound` isn't one of the allowed zones.
+
+> **Tip:** for a bad *value*, such as the `4`, the web app marks the exact line and explains the problem. For a bad
+> *name*, such as `inbound`, it currently puts the marker at the end of the file, with no explanation, so check the
+> names against the rules above.
 
 **AI assistant**
 
@@ -114,8 +135,8 @@ name: Picker
 omni validate
 ```
 
-This time you should see **3 failed** and **2 passed**: the schema itself and the sorter are fine, and the other
-three robots each have a problem. Omni explains each one:
+The AI assistant and command line should report **3 failed** and **2 passed**: the schema itself and the sorter are
+fine, and the other three robots each have a problem. Omni explains each one:
 
 ```text
 FAIL robots/pallet_mover.json
@@ -129,12 +150,12 @@ FAIL robots/shuttle.yaml
 PROPERTYNAMES property name 'inbound' is invalid
 ```
 
-> **Tip:** for a bad *value*, such as the `4`, Omni points at the exact line. For a bad *name*, such as `inbound`,
-> it currently points at the top of the file, so read the message to see what to look for.
+> **Tip:** for a bad *value*, such as the `4`, the command line points at the exact line. For a bad *name*, such as
+> `inbound`, it currently points at the top of the file, so read the message to see what to look for.
 
 ### 4. Fix them
 
-Edit the three files:
+Edit the three files. In the web app, use the Raw view and save each one:
 
 - **Picker:** change `"25:00"` to `"22:00"`.
 - **Shuttle:** change `inbound` to `goods_in`.
@@ -145,11 +166,26 @@ Or ask your assistant:
 > Fix the validation errors in the robot files: the picker's 25:00 should be 22:00, the shuttle's inbound
 > should be goods_in, and the pallet mover's 4 should be 1.0.
 
-> If you use the web app, it saves `1.0` as `1`. It's the same number.
-
 ## Checkpoint
 
-Validate the package again. You should see **5 passed**.
+Validate the package again.
+
+**Web app**
+
+Click the validation badge under the file tree. You should see **5 / 5 files validated**, and the badge should read
+**Valid**.
+
+**AI assistant**
+
+> Validate the whole Omni package.
+
+**Command line**
+
+```bash
+omni validate
+```
+
+The AI assistant and command line should report **5 passed**.
 
 ### Try it yourself
 
@@ -159,7 +195,8 @@ Break a rule on purpose and see what Omni says. For example, in `robots/sorter.j
 - add a zone called `"yard"`, or
 - add a new setting such as `"colour": "blue"`.
 
-Validate, read the message, then put it back.
+Validate, read the message, then put it back. In the web app, start with the top speed: a bad value is the kind of
+mistake it explains.
 
 ## What you learned
 
@@ -171,7 +208,17 @@ Validate, read the message, then put it back.
 
 ## Next
 
-Save your work, then move on to part 3:
+Save your work, then move on to part 3.
+
+**Web app**
+
+Commit your changes from the commit panel, then choose `part-3` from the branch selector at the top of the editor.
+
+**AI assistant**
+
+> Commit all my changes with the message "Finish part 2", then switch to the `part-3` branch.
+
+**Command line**
 
 ```bash
 git add -A
@@ -180,3 +227,7 @@ git switch part-3
 ```
 
 Not sure you got it right? Compare with the solution: `git diff part-2-solution`.
+
+In the web app, compare on GitHub instead: open
+`github.com/<your-username>/omni-tutorial-robotics/compare/part-2-solution..part-2`. Differences in formatting don't
+matter.
