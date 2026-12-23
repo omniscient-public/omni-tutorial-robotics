@@ -44,8 +44,8 @@ Omni can be used in any of these three ways. Pick whichever suits you — or try
 Access to all three is granted on request, so [request access](https://omniscient.co.uk/omni/#request-access) before
 you start.
 
-Parts 3, 4 and 6 to 9 have some steps the web app can't do yet. There you can look at the finished result, or switch
-to one of the other two ways.
+The web app can't compare or merge files yet, so parts 7 and 8 need one of the other two ways, and so do some steps in
+parts 3, 4, 6 and 9.
 
 ## Getting set up
 
@@ -146,8 +146,8 @@ work with it:
 git diff part-1-solution
 ```
 
-In the web app, compare the two branches on GitHub instead: open
-`github.com/<your-username>/omni-tutorial-robotics/compare/part-1-solution..part-1`.
+In the web app, choose the solution branch from the branch selector to see the finished files instead. Don't commit
+anything on that branch.
 
 Because each part starts fresh from the previous part's solution, you can always move on — even if your attempt
 didn't quite work out.
