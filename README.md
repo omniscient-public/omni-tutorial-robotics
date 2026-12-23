@@ -126,7 +126,7 @@ their text. You'll learn more about it in part 7.
 
 **Web app**
 
-> **Not in the web app yet:** Omni's semantic diff. To do this step yourself, use the AI assistant or command line
+> **Not in the web app yet:** comparing files with Omni. To do this step yourself, use the AI assistant or command line
 > instructions. Both need the `omni` command: see the setup steps on the `main` branch.
 
 **AI assistant**
