@@ -25,7 +25,7 @@ Migrate the pallet mover to version 1.0.1.
 
 **Web app**
 
-> 🚧 TODO(web): migrate `robots/pallet_mover.json` to version 1.0.1.
+Open `robots/pallet_mover.json` and move the version slider from `1.0.0` to `1.0.1`.
 
 **AI assistant**
 
@@ -37,7 +37,7 @@ Migrate the pallet mover to version 1.0.1.
 omni migrate robots/pallet_mover.json --at 1.0.1
 ```
 
-Omni reports where the file came from and where it went:
+The command line reports where the file came from and where it went:
 
 ```text
 ✓ robots/pallet_mover.json [1.0.0] → robots/pallet_mover.json [1.0.1]
@@ -64,17 +64,18 @@ Open `robots/pallet_mover.json`. The `$schema` line now says `1.0.1`, and every 
 }
 ```
 
-Validate the package. You should see **5 passed**. The robots are now on different versions, and that's fine: each
-one is checked against the version it says it follows.
+Validate the package. You should see **5 passed** (in the web app, **5 / 5 files validated**). The robots are now on
+different versions, and that's fine: each one is checked against the version it says it follows.
 
 ### 2. Going back, with nothing lost
 
-The switch to km/h was a PATCH, so the pallet mover should be able to go back to m/s exactly. Preview it at 1.0.0,
-without changing the file.
+The switch to km/h was a PATCH, so the pallet mover should be able to go back to m/s exactly. See what it
+looks like at 1.0.0.
 
 **Web app**
 
-> 🚧 TODO(web): preview `robots/pallet_mover.json` at version 1.0.0.
+The web app has no separate preview: the slider changes the file itself. Move the slider to `1.0.0`, look at the
+speeds, then **move it back to `1.0.1`**.
 
 **AI assistant**
 
@@ -86,18 +87,19 @@ without changing the file.
 omni migrate robots/pallet_mover.json --at 1.0.0 --out previews/pallet_mover.json
 ```
 
-The preview has exactly the speeds the pallet mover started with: 1.0 and 1.5. Metres per second to kilometres per
+At 1.0.0, it has exactly the speeds the pallet mover started with: 1.0 and 1.5. Metres per second to kilometres per
 hour and back again, with nothing lost.
 
 > Omni writes `1.0` as `1`. It's the same number.
 
 ### 3. What would the picker look like?
 
-Now preview a robot going the other way: the picker, at version 1.0.1.
+Now look at a robot going the other way: the picker, at version 1.0.1.
 
 **Web app**
 
-> 🚧 TODO(web): preview `robots/picker.yaml` at version 1.0.1.
+Open `robots/picker.yaml`, move the slider to `1.0.1` and look at the speeds. Then **move it back to `1.0.0`**, so
+there's no change to the picker to commit.
 
 **AI assistant**
 
@@ -119,18 +121,38 @@ zones:
   ...
 ```
 
-The picker's 1.0 m/s is 3.6 km/h, and its 0.5 m/s is 1.8 km/h. Your real picker file is still on 1.0.0, in m/s.
+The picker's 1.0 m/s is 3.6 km/h, and its 0.5 m/s is 1.8 km/h. Your real picker file stays on 1.0.0, in m/s.
 
 > Omni writes times without quotes (`06:00:` rather than `"06:00":`). Omni reads them back the same way; it's just
 > a different way of writing the same thing.
 
 ### 4. Tidy up
 
-You don't need the previews any more. Delete the `previews` folder.
+If you saved any previews, you don't need them any more. Delete the `previews` folder.
+
+The web app made no preview files, so there's nothing to delete. Check that the picker is back on `1.0.0` and the
+pallet mover is on `1.0.1`.
 
 ## Checkpoint
 
-Validate the package. You should see **5 passed**.
+Validate the package.
+
+**Web app**
+
+Click the validation badge under the file tree. You should see **5 / 5 files validated**, and the badge should read
+**Valid**.
+
+**AI assistant**
+
+> Validate the whole Omni package.
+
+**Command line**
+
+```bash
+omni validate
+```
+
+The AI assistant and command line should report **5 passed**.
 
 Your robots are now on:
 
@@ -154,7 +176,17 @@ Your robots are now on:
 The robots are now on different versions, in different units. In part 6 you'll bring them together into one
 consistent view of the whole section.
 
-Save your work, then move on to part 6:
+Save your work, then move on to part 6.
+
+**Web app**
+
+Commit your changes from the commit panel, then choose `part-6` from the branch selector at the top of the editor.
+
+**AI assistant**
+
+> Commit all my changes with the message "Finish part 5", then switch to the `part-6` branch.
+
+**Command line**
 
 ```bash
 git add -A
@@ -163,3 +195,7 @@ git switch part-6
 ```
 
 Not sure you got it right? Compare with the solution: `git diff part-5-solution`.
+
+In the web app, compare on GitHub instead: open
+`github.com/<your-username>/omni-tutorial-robotics/compare/part-5-solution..part-5`. Differences in formatting don't
+matter.
