@@ -228,6 +228,5 @@ git switch part-3
 
 Not sure you got it right? Compare with the solution: `git diff part-2-solution`.
 
-In the web app, compare on GitHub instead: open
-`github.com/<your-username>/omni-tutorial-robotics/compare/part-2-solution..part-2`. Differences in formatting don't
-matter.
+In the web app, choose `part-2-solution` from the branch selector to see the finished files instead. Don't commit
+anything on that branch.
