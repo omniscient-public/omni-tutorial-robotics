@@ -39,7 +39,8 @@ Right now they're just loose files. In this part you'll tell Omni about them.
 
 **Web app**
 
-> 🚧 TODO(web): initialise a package at the top of the repository.
+Open your fork on the `part-1` branch. The branch has no Omni catalog yet, so Omni shows an **Initialize Repository**
+button. Click it.
 
 **AI assistant**
 
@@ -61,7 +62,8 @@ catalogVersion: 1
 
 **Web app**
 
-> 🚧 TODO(web): track each file in `robots`.
+Click the gear icon and choose **Manage Tracked Files**. Tick the four files in the `robots` folder, one at a time: if
+you click quickly, a tick can be lost. Check that all four are ticked before you finish.
 
 **AI assistant**
 
@@ -82,7 +84,8 @@ Open `omni.yaml` again. Each file is now listed, and Omni has worked out that ea
 
 **Web app**
 
-> 🚧 TODO(web): view the package's tracked files.
+Look at the file tree. It shows the files Omni is tracking, grouped by folder, so you should see all four robots under
+`robots`.
 
 **AI assistant**
 
@@ -94,7 +97,7 @@ Open `omni.yaml` again. Each file is now listed, and Omni has worked out that ea
 omni list
 ```
 
-You should see all four robots listed under **Configs**.
+The AI assistant and command line list all four robots under **Configs**.
 
 ### 4. Give each robot a nickname
 
@@ -105,7 +108,11 @@ Typing `robots/pallet_mover.json` gets tiresome. Give each file an alias: the na
 > In the Omni catalog, give each robot an alias that is its file name without the extension — for example
 > `picker`.
 
-**Web app and command line** — edit `omni.yaml` so it looks like this:
+**Web app and command line** — edit `omni.yaml` so it looks like the block below. In the web app, open the file and
+choose the Raw view.
+
+> **In the web app, save before you switch views.** The save button is at the bottom right of the editor. If you
+> switch from Raw to Composed without saving, your edit is lost without a warning.
 
 ```yaml
 catalogVersion: 1
@@ -134,7 +141,8 @@ Ask Omni to check the whole package.
 
 **Web app**
 
-> 🚧 TODO(web): validate the package.
+Click the validation badge under the file tree. You should see **4 / 4 files validated**, and the badge should read
+**Valid**.
 
 **AI assistant**
 
@@ -146,7 +154,7 @@ Ask Omni to check the whole package.
 omni validate
 ```
 
-You should see **4 passed**.
+The AI assistant and command line should report **4 passed**.
 
 Everything passed… but take a closer look at `robots/shuttle.yaml`. Which zone is `inbound`? And when does the
 picker's night shift in packing start: at `25:00`? Omni said these files were fine because it hasn't been told what a
@@ -162,7 +170,17 @@ picker's night shift in packing start: at `25:00`? Omni said these files were fi
 
 ## Next
 
-Save your work, then move on to part 2:
+Save your work, then move on to part 2.
+
+**Web app**
+
+Commit your changes from the commit panel, then choose `part-2` from the branch selector at the top of the editor.
+
+**AI assistant**
+
+> Commit all my changes with the message "Finish part 1", then switch to the `part-2` branch.
+
+**Command line**
 
 ```bash
 git add -A
@@ -171,3 +189,7 @@ git switch part-2
 ```
 
 Not sure you got it right? Compare with the solution: `git diff part-1-solution`.
+
+In the web app, compare on GitHub instead: open
+`github.com/<your-username>/omni-tutorial-robotics/compare/part-1-solution..part-1`. Differences in formatting don't
+matter.
