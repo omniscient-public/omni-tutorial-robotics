@@ -17,16 +17,14 @@ a hint. Try it yourself first; if you get stuck, open **Show me how**.
 
 ## Tasks
 
-> **In the web app, explore the finished result.** This part starts with a merge the web app can't do yet. After task
-> 2, choose `part-9-solution` from the branch selector and carry on there: it has the merged pallet mover. Don't
-> commit anything on that branch.
+> **In the web app, some of these tasks need the AI assistant or command line.** The web app can't compare or merge
+> files yet, which rules out tasks 1, 2 and 4. For tasks 3 and 5, choose `part-9-solution` from the branch selector:
+> it already has the merged pallet mover. Don't commit anything on that branch.
 
 ### 1. Check that Omni is your merge driver
 
 You'll need Omni to merge the pallet mover. The `.gitattributes` line from part 8 is already in the repository, but
 the `git config` settings belong to your copy only.
-
-In the web app, there's nothing to set up here: it can't merge with Omni yet. Read on to see the finished merge.
 
 *Covered in: part 8, step 5.*
 
@@ -34,8 +32,6 @@ In the web app, there's nothing to set up here: it can't merge with Omni yet. Re
 <summary>Show me how</summary>
 
 **Web app**
-
-The merge driver only applies to merges made with git, in your own copy of the repository.
 
 > **Not in the web app yet:** merging with Omni. To do this step yourself, use the AI assistant or command line
 > instructions. Both need the `omni` command: see the setup steps on the `main` branch.
@@ -67,28 +63,14 @@ git config merge.omni.driver "omni merge --base %O --local %A --remote %B --out 
 Merge the operations lead's `part-9-ops-lead` branch. Their pallet mover is on version 1.0.0, in m/s; yours is on
 1.0.1, in km/h.
 
-In the web app, see what happens when that branch is merged into yours: look at the merge on GitHub first, then at the
-finished pallet mover on `part-9-solution`.
-
 *Covered in: part 8.*
 
-> **Hint:** with the AI assistant or command line, it's one `git merge` command. If Omni is your merge driver, there's
-> nothing else to do.
+> **Hint:** it's one `git merge` command. If Omni is your merge driver, there's nothing else to do.
 
 <details>
 <summary>Show me how</summary>
 
 **Web app**
-
-You can see why this merge needs Omni on GitHub. Open a pull request from `part-9-ops-lead` into `part-9`: go to
-`github.com/<your-username>/omni-tutorial-robotics/compare/part-9...part-9-ops-lead` and click **Create pull
-request**, checking the base repository is your fork, not `omniscient-public/omni-tutorial-robotics`.
-
-GitHub finds no conflicts. But its **Files changed** tab shows `goods_in` and `packing` being added at 1.0 and 1.5,
-m/s values written for version 1.0.0, while your pallet mover on `part-9` is on 1.0.1, in km/h. Don't merge it: close
-the pull request without merging. This is the merge that goes quietly wrong without Omni, as explained below.
-
-To see the merge Omni makes, choose `part-9-solution` from the branch selector in the web app.
 
 > **Not in the web app yet:** merging with Omni. To do this step yourself, use the AI assistant or command line
 > instructions. Both need the `omni` command: see the setup steps on the `main` branch.
@@ -114,8 +96,7 @@ Merge made by the 'ort' strategy.
 
 </details>
 
-Open `robots/pallet_mover.json` (in the web app, on `part-9-solution`). It's still on version 1.0.1, in km/h, and it
-now has `goods_in` and `packing` as well, at 3.6 and 5.4 km/h. The operations lead wrote them as 1.0 and 1.5 m/s, for
+Open `robots/pallet_mover.json`. It's still on version 1.0.1, in km/h, and it now has `goods_in` and `packing` as well, at 3.6 and 5.4 km/h. The operations lead wrote them as 1.0 and 1.5 m/s, for
 version 1.0.0, and Omni converted them on the way in. The operations lead's change from part 7 (5.4 km/h in the
 aisles) is still there too.
 
@@ -157,8 +138,6 @@ The AI assistant and command line should report **6 passed**.
 Your section view from part 7, `generated/section.json`, shows the section before peak season. Compose a new
 section view to `generated/section-peak.json`, then compare the two, showing only changes in meaning.
 
-In the web app, there are no files to save or compare: look at the section view again, and find what's different now.
-
 *Covered in: parts 6 and 7.*
 
 <details>
@@ -166,12 +145,8 @@ In the web app, there are no files to save or compare: look at the section view 
 
 **Web app**
 
-You can still see the peak-season section: on `part-9-solution`, open `section.json` and choose the **Composed** tab.
-Look for the two changes below.
-
-> **Not in the web app yet:** saving the composed result to a file, and Omni's semantic diff. To do this step
-> yourself, use the AI assistant or command line instructions. Both need the `omni` command: see the setup steps on
-> the `main` branch.
+> **Not in the web app yet:** comparing files with Omni. To do this step yourself, use the AI assistant or command
+> line instructions. Both need the `omni` command: see the setup steps on the `main` branch.
 
 **Command line**
 
