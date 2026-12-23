@@ -27,6 +27,10 @@ number, plus (from part 4) a history of every change.
 
 ## Steps
 
+> **In the web app, explore the finished result.** You can't create or delete files there yet, so you can't build the
+> model yourself. Choose `part-3-solution` from the branch selector and follow along: it has everything these steps
+> make. Don't commit anything on that branch.
+
 ### 1. Create the model
 
 Create a new file, `models/robot.model.json`, with this content:
@@ -49,6 +53,15 @@ closing `}`.
 - `baseVersion` says the rules in `baseSchema` are version `1.0.0`.
 - `migrations` is empty: nothing has changed yet.
 
+**Web app**
+
+On `part-3-solution`, open `models/robot.model.json`. It opens in the Graphical view, with the message "Migration is
+not supported in this file", which is what you should expect. Choose the Raw view to see it as text, with the whole of
+the schema in `baseSchema`.
+
+> **Not in the web app yet:** creating a new file. To do this step yourself, use the AI assistant or command line
+> instructions. Both need the `omni` command: see the setup steps on the `main` branch.
+
 **AI assistant** — or ask:
 
 > Turn `schemas/robot.schema.json` into an Omni model at `models/robot.model.json`, named Robot,
@@ -61,7 +74,8 @@ exactly where it is, and the robots keep using it through its own alias, `robot_
 
 **Web app**
 
-> 🚧 TODO(web): track `models/robot.model.json` and give it the alias `robot_model`.
+On `part-3-solution`, the model is already tracked: it's in the file tree, under `models`. Open `omni.yaml` to see its
+alias, as in the block below.
 
 **AI assistant**
 
@@ -93,8 +107,8 @@ version 1.0.0.
 
 **Web app**
 
-> 🚧 TODO(web): generate the schema for version 1.0.0 of `models/robot.model.json`, saving it to
-> `generated/robot-1.0.0.schema.json`.
+> **Not in the web app yet:** generating a schema from a model. To do this step yourself, use the AI assistant or
+> command line instructions. Both need the `omni` command: see the setup steps on the `main` branch.
 
 **AI assistant**
 
@@ -112,7 +126,8 @@ their text. You'll learn more about it in part 7.
 
 **Web app**
 
-> 🚧 TODO(web): compare `schemas/robot.schema.json` with `generated/robot-1.0.0.schema.json`.
+> **Not in the web app yet:** Omni's semantic diff. To do this step yourself, use the AI assistant or command line
+> instructions. Both need the `omni` command: see the setup steps on the `main` branch.
 
 **AI assistant**
 
@@ -154,6 +169,11 @@ $schema: omni:local/robot_model?schema=1.0.0
 
 Read it as: "follow the rules of version 1.0.0 of the file nicknamed `robot_model`".
 
+**Web app**
+
+On `part-3-solution`, open any robot file: its `$schema` line already points at the model. Skip the validation below:
+you'll do it at the checkpoint.
+
 **AI assistant** — or ask:
 
 > Make every robot file follow version 1.0.0 of the `robot_model` model instead of the
@@ -179,7 +199,10 @@ Nothing uses the old schema any more, and the model holds the same rules. Stop t
 
 **Web app**
 
-> 🚧 TODO(web): untrack and delete `schemas/robot.schema.json`.
+On `part-3-solution`, the old schema is already gone.
+
+> **Not in the web app yet:** deleting a file. To do this step yourself, use the AI assistant or command line
+> instructions. Both need the `omni` command: see the setup steps on the `main` branch.
 
 **AI assistant**
 
@@ -194,8 +217,26 @@ git rm schemas/robot.schema.json
 
 ## Checkpoint
 
-Validate the whole package. You should see **5 passed**: the model and the four robots, each one checked
-against version 1.0.0:
+Validate the whole package.
+
+**Web app**
+
+Do this on the `part-3-solution` branch. Click the validation badge under the file tree. You should see **5 / 5 files
+validated**: the model and the four robots, each one checked against version 1.0.0, and the badge should read
+**Valid**.
+
+**AI assistant**
+
+> Validate the whole Omni package.
+
+**Command line**
+
+```bash
+omni validate
+```
+
+The AI assistant and command line should report **5 passed**: the model and the four robots, each one checked against
+version 1.0.0:
 
 ```text
 ✓ models/robot.model.json
@@ -217,7 +258,17 @@ against version 1.0.0:
 
 ## Next
 
-Save your work, then move on to part 4:
+Save your work, then move on to part 4.
+
+**Web app**
+
+You have nothing to commit in this part. Choose `part-4` from the branch selector at the top of the editor.
+
+**AI assistant**
+
+> Commit all my changes with the message "Finish part 3", then switch to the `part-4` branch.
+
+**Command line**
 
 ```bash
 git add -A
