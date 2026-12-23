@@ -99,8 +99,8 @@ Generate the schema for version 1.0.1, and compare it with the schema for 1.0.0 
 
 **Web app**
 
-> **Not in the web app yet:** generating a schema from a model and Omni's semantic diff. To do this step yourself, use
-> the AI assistant or command line instructions. Both need the `omni` command: see the setup steps on the `main`
+> **Not in the web app yet:** generating a schema from a model, and comparing files with Omni. To do this step
+> yourself, use the AI assistant or command line instructions. Both need the `omni` command: see the setup steps on the `main`
 > branch.
 
 **AI assistant**
@@ -205,6 +205,5 @@ git switch part-5
 
 Not sure you got it right? Compare with the solution: `git diff part-4-solution`.
 
-In the web app, compare on GitHub instead: open
-`github.com/<your-username>/omni-tutorial-robotics/compare/part-4-solution..part-4`. Differences in formatting don't
-matter.
+In the web app, choose `part-4-solution` from the branch selector to see the finished files instead. Don't commit
+anything on that branch.
