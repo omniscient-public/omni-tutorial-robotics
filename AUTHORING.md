@@ -26,7 +26,13 @@ real.
 4. Checkpoint — a `validate` (or other command) and the result you should see.
 5. What you learned, and how to move on.
 
-Web app instructions are marked `🚧 TODO(web)` until they are written.
+Web app instructions describe the staging app (staging.omni-clm.com), as tested in December 2026. A step it can't do
+says **Not in the web app yet** and names the missing feature; where the app can't create the files a part needs, web
+app readers use the solution branch instead. Update these notes, and the matching pages at
+omniscient.co.uk/omni/docs/tutorial, when the app gains a feature.
+
+README changes go on `main`, every `part-N` and every `part-N-solution`, but never on `part-8-ops-lead` or
+`part-9-ops-lead`: readers merge those, so a README change there would conflict.
 
 ## Conventions
 

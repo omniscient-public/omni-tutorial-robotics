@@ -23,6 +23,10 @@ full picture from it, with every robot on the same version so they can be compar
 
 ## Steps
 
+> **In the web app, use the finished section file.** You can't create files there yet, so choose `part-6-solution`
+> from the branch selector: it already has `section.json`. You'll edit it to try each step, then undo your edits at
+> the end. Don't commit anything on that branch.
+
 ### 1. Create the section file
 
 Create a new file at the top of the repository, `section.json`, that refers to each robot by its alias:
@@ -40,7 +44,11 @@ Then track it.
 
 **Web app**
 
-> 🚧 TODO(web): track `section.json`.
+On `part-6-solution`, `section.json` is already there and already tracked. Each of its references also ends in
+`?at=1.0.0`, which step 3 explains.
+
+> **Not in the web app yet:** creating a new file. To do this step yourself, use the AI assistant or command line
+> instructions. Both need the `omni` command: see the setup steps on the `main` branch.
 
 **AI assistant**
 
@@ -54,11 +62,16 @@ omni track section.json
 
 ### 2. Compose the section
 
-Ask Omni to compose the section file, saving the result to `generated/section.json`.
+Ask Omni to compose the section file. The AI assistant and command line save the result to `generated/section.json`;
+the web app shows it on screen.
 
 **Web app**
 
-> 🚧 TODO(web): compose `section.json`, saving the result to `generated/section.json`.
+Open `section.json` in the Raw view and delete `?at=1.0.0` from each line, so it looks like the file in step 1. Save,
+then open the **Composed** tab.
+
+> **Save before you switch views.** The save button is at the bottom right of the editor. If you switch from Raw to
+> Composed without saving, your edit is lost without a warning.
 
 **AI assistant**
 
@@ -73,9 +86,9 @@ omni compose section.json --out generated/section.json
 > Always give `compose` an `--out` on the command line. Without one, it replaces `section.json` itself with the
 > composed result.
 
-Open `generated/section.json`. Each reference has been replaced by that robot's settings, so the whole section is in
-one file. Omni writes the robots, and each robot's zones, in A–Z order, and writes `1.0` as `1`. Look at each
-robot's first zone:
+Look at the result: the Composed tab in the web app, or `generated/section.json`. Each reference has been replaced by
+that robot's settings, so the whole section is in one place. Omni writes the robots, and each robot's zones, in A–Z
+order, and writes `1.0` as `1`. Look at each robot's first zone:
 
 | Robot | First zone |
 |-------|------------|
@@ -101,6 +114,10 @@ Add `?at=1.0.0` to each reference in `section.json`:
 }
 ```
 
+**Web app**
+
+In the Raw view, edit `section.json` so it looks like this. Save, then open the Composed tab again.
+
 **AI assistant** — or ask:
 
 > In `section.json`, make every reference give the robot at version 1.0.0.
@@ -115,12 +132,16 @@ understand.
 
 ### 4. The same section, in YAML
 
-Composing can also write the result in a different format. Compose the section again, this time to
-`generated/section.yaml`.
+Composing can also write the result in a different format. With the AI assistant or command line, compose the section
+again, this time to `generated/section.yaml`.
 
 **Web app**
 
-> 🚧 TODO(web): compose `section.json` as YAML, saving the result to `generated/section.yaml`.
+The finished file, `generated/section.yaml`, is in the `part-6-solution` branch on GitHub.
+
+> **Not in the web app yet:** saving the composed result to a file, or in another format. To do this step yourself,
+> use the AI assistant or command line instructions. Both need the `omni` command: see the setup steps on the `main`
+> branch.
 
 **AI assistant**
 
@@ -137,27 +158,53 @@ written makes no difference to what they mean.
 
 ### 5. A view for the forklift team
 
-The forklift team lead wants to compare your robots' speeds with the forklifts', which are shown in km/h. Change
-every `?at=1.0.0` in `section.json` to `?at=1.0.1` and compose to `generated/section-kmh.json`:
+The forklift team lead wants to compare your robots' speeds with the forklifts', which are shown in km/h. Change every
+`?at=1.0.0` in `section.json` to `?at=1.0.1` and compose it again.
+
+**Web app**
+
+Make the change in the Raw view and save, then open the Composed tab.
+
+**AI assistant**
+
+> Compose `section.json` with every robot at version 1.0.1, and save it to `generated/section-kmh.json`.
+
+**Command line** — after changing `section.json`:
 
 ```bash
 omni compose section.json --out generated/section-kmh.json
 ```
 
-(Or ask your assistant: *"Compose `section.json` with every robot at version 1.0.1, and save it to
-`generated/section-kmh.json`."*)
-
 Every robot is now in km/h: 1.0 m/s is 3.6 km/h, and 2.0 m/s is 7.2 km/h. This time the picker, shuttle and sorter
 were migrated forward, and the pallet mover was already there.
 
-When you're done, **change `section.json` back to `?at=1.0.0`**.
+When you're done, **change `section.json` back to `?at=1.0.0`**. In the web app, right-click `section.json` in the
+file tree and choose **Rollback**: every reference goes back to `?at=1.0.0`, and there's nothing left to commit.
 
 ## Checkpoint
 
-Validate the package. You should see **6 passed**: the model, the four robots and the section.
+Validate the package.
 
-Your `generated` folder should contain `section.json`, `section.yaml` and `section-kmh.json`, and `section.json`
-should refer to every robot at `?at=1.0.0`.
+**Web app**
+
+Click the validation badge under the file tree. You should see **6 / 6 files validated**: the model, the four robots
+and the section, and the badge should read **Valid**.
+
+**AI assistant**
+
+> Validate the whole Omni package.
+
+**Command line**
+
+```bash
+omni validate
+```
+
+The AI assistant and command line should report **6 passed**: the model, the four robots and the section.
+
+`section.json` should refer to every robot at `?at=1.0.0`. If you used the AI assistant or command line, your
+`generated` folder should also contain `section.json`, `section.yaml` and `section-kmh.json`. In the web app, there
+should be no changes waiting to be committed.
 
 ## What you learned
 
@@ -170,7 +217,17 @@ should refer to every robot at `?at=1.0.0`.
 
 ## Next
 
-Save your work, then move on to part 7:
+Save your work, then move on to part 7.
+
+**Web app**
+
+You have nothing to commit in this part. Choose `part-7` from the branch selector at the top of the editor.
+
+**AI assistant**
+
+> Commit all my changes with the message "Finish part 6", then switch to the `part-7` branch.
+
+**Command line**
 
 ```bash
 git add -A
